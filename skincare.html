@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serena Skin | Pure Beauty, Naturally You</title>
+  <meta name="description" content="A premium minimal skincare and beauty experience built around calmness, trust, and mindful self-care." />
+  <meta name="theme-color" content="#f8f6f2" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ivory: #f8f6f2;
+      --beige: #e8ded1;
+      --sage: #a8b5a2;
+      --sage-deep: #8f9b89;
+      --charcoal: #2e2e2e;
+      --muted: #6c675f;
+      --line: rgba(46, 46, 46, 0.1);
+      --shadow-soft: 0 14px 30px rgba(46, 46, 46, 0.08);
+      --shadow-hover: 0 22px 44px rgba(46, 46, 46, 0.12);
+      --radius-sm: 14px;
+      --radius-md: 20px;
+      --radius-lg: 30px;
+      --radius-xl: 40px;
+      --radius-pill: 999px;
+      --ease: cubic-bezier(.2, .7, .1, 1);
+      --container: min(1180px, 92vw);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      color: var(--charcoal);
+      line-height: 1.72;
+      overflow-x: hidden;
+      background:
+        radial-gradient(900px 560px at 10% 0%, rgba(168, 181, 162, 0.18), transparent 62%),
+        radial-gradient(820px 560px at 90% 8%, rgba(232, 222, 209, 0.7), transparent 60%),
+        linear-gradient(180deg, #fbfaf7 0%, var(--ivory) 35%, #f5f0e8 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.04;
+      background-image: radial-gradient(#000 0.45px, transparent 0.45px);
+      background-size: 3px 3px;
+      z-index: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: var(--container);
+      margin-inline: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--charcoal);
+      color: var(--ivory);
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid transparent;
+      transition: background .28s var(--ease), border-color .28s var(--ease), box-shadow .28s var(--ease), backdrop-filter .28s var(--ease);
+    }
+
+    .navbar.scrolled {
+      background: rgba(248, 246, 242, 0.88);
+      backdrop-filter: blur(12px);
+      border-color: var(--line);
+      box-shadow: 0 8px 26px rgba(46, 46, 46, 0.07);
+    }
+
+    .nav-inner {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: var(--charcoal);
+      font-family: "Playfair Display", serif;
+      font-size: 1.72rem;
+      letter-spacing: .4px;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: .95rem;
+      font-weight: 500;
+      transition: color .2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--charcoal);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      min-height: 46px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease), background .25s var(--ease), color .25s var(--ease);
+    }
+
+    .btn:hover {
+      transform: scale(1.03);
+    }
+
+    .btn-primary {
+      background: var(--charcoal);
+      color: var(--ivory);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-primary:hover {
+      background: #222;
+      box-shadow: var(--shadow-hover);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--charcoal);
+      border-color: var(--line);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: rgba(168, 181, 162, 0.7);
+    }
+
+    .hero {
+      padding: 66px 0 36px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: .82rem;
+      font-weight: 600;
+      color: #51614f;
+      background: rgba(168, 181, 162, 0.18);
+      border: 1px solid rgba(168, 181, 162, 0.18);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sage-deep);
+      box-shadow: 0 0 0 5px rgba(168, 181, 162, 0.18);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Playfair Display", serif;
+      font-weight: 600;
+      color: var(--charcoal);
+      letter-spacing: .2px;
+      line-height: 1.08;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 5.2rem);
+      text-wrap: balance;
+      max-width: 10ch;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 1.03rem;
+      color: var(--muted);
+      max-width: 57ch;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .trust-item {
+      min-width: 160px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(10px);
+    }
+
+    .trust-item strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+      color: var(--charcoal);
+    }
+
+    .trust-item span {
+      font-size: .88rem;
+      color: var(--muted);
+    }
+
+    .hero-media {
+      position: relative;
+      min-height: 620px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      background: linear-gradient(180deg, rgba(255,255,255,.38), rgba(232,222,209,.28));
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.04);
+      animation: heroZoom 10s ease-in-out infinite alternate;
+      filter: saturate(.88) contrast(.98) brightness(1.01);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: auto 16px 16px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 24px;
+      padding: 16px;
+      background: linear-gradient(180deg, rgba(255,255,255,.58), rgba(255,255,255,.32));
+      backdrop-filter: blur(12px);
+      display: grid;
+      gap: 8px;
+    }
+
+    .hero-overlay strong {
+      font-size: .98rem;
+      color: var(--charcoal);
+    }
+
+    .hero-overlay span {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .floating-card {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      width: min(240px, calc(100% - 36px));
+      padding: 14px 16px;
+      border-radius: 22px;
+      background: rgba(248, 246, 242, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 30px rgba(46,46,46,.08);
+    }
+
+    .floating-card small {
+      display: block;
+      color: #60705f;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .floating-card p {
+      font-size: .92rem;
+      color: var(--charcoal);
+      margin: 0;
+    }
+
+    section {
+      padding: 44px 0;
+    }
+
+    .section-head {
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 18px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.9rem, 4vw, 3.2rem);
+      max-width: 12ch;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 54ch;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .product-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: rgba(255, 255, 255, .72);
+      box-shadow: 0 6px 18px rgba(46, 46, 46, 0.04);
+      transition: transform .28s var(--ease), box-shadow .28s var(--ease), border-color .28s var(--ease);
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px) scale(1.03);
+      border-color: rgba(168, 181, 162, 0.62);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      filter: saturate(.9) contrast(1.01);
+    }
+
+    .product-body {
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .product-body h3 {
+      font-size: 1.18rem;
+    }
+
+    .product-body p {
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 2px;
+    }
+
+    .price {
+      font-weight: 700;
+      color: #403b36;
+    }
+
+    .mini-btn {
+      border: 1px solid rgba(46,46,46,.18);
+      border-radius: var(--radius-pill);
+      background: rgba(255,255,255,.9);
+      color: var(--charcoal);
+      padding: 8px 13px;
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .22s var(--ease), background .22s var(--ease), color .22s var(--ease), border-color .22s var(--ease);
+    }
+
+    .mini-btn:hover {
+      transform: scale(1.04);
+      background: rgba(168, 181, 162, .9);
+      color: #1f251d;
+      border-color: rgba(168, 181, 162, .92);
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .category {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.62);
+      transition: transform .26s var(--ease), box-shadow .26s var(--ease), border-color .26s var(--ease);
+    }
+
+    .category:hover {
+      transform: translateY(-3px);
+      border-color: rgba(168, 181, 162, 0.55);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .category-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 12px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(168,181,162,.34), rgba(232,222,209,.72));
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      color: #4f5d4c;
+      border: 1px solid rgba(168, 181, 162, 0.2);
+    }
+
+    .category h3 {
+      font-size: 1.12rem;
+      margin-bottom: 4px;
+    }
+
+    .category p {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .about-copy,
+    .about-media {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, .72);
+      overflow: hidden;
+    }
+
+    .about-copy {
+      padding: 22px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+    }
+
+    .points {
+      display: grid;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .point {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-top: 8px;
+      background: var(--sage);
+      box-shadow: 0 0 0 6px rgba(168, 181, 162, .18);
+      flex-shrink: 0;
+    }
+
+    .story-panel {
+      margin-top: 4px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .story-stat {
+      padding: 14px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(248, 246, 242, .95), rgba(232, 222, 209, .62));
+      border: 1px solid rgba(46, 46, 46, 0.06);
+    }
+
+    .story-stat strong {
+      display: block;
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .story-stat span {
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .about-media {
+      min-height: 100%;
+      position: relative;
+    }
+
+    .about-media img {
+      width: 100%;
+      height: 100%;
+      min-height: 380px;
+      object-fit: cover;
+      filter: saturate(.9) contrast(.98);
+    }
+
+    .about-badge {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      max-width: 240px;
+      padding: 14px 16px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.66);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.45);
+      box-shadow: 0 10px 24px rgba(46,46,46,.08);
+    }
+
+    .about-badge small {
+      display: block;
+      color: #60705d;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .about-badge p {
+      color: var(--charcoal);
+      font-size: .93rem;
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .testimonial-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, .72);
+      padding: 18px;
+      box-shadow: 0 8px 20px rgba(46,46,46,.04);
+      transition: transform .24s var(--ease), box-shadow .24s var(--ease);
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .testimonial-card p {
+      color: #4b4640;
+    }
+
+    .testimonial-meta {
+      margin-top: 14px;
+      color: #766f66;
+      font-size: .9rem;
+    }
+
+    .stars {
+      color: #8d9a87;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      font-size: .9rem;
+    }
+
+    .newsletter {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.82), rgba(232,222,209,.72)),
+        radial-gradient(900px 220px at 30% 0%, rgba(168,181,162,.18), transparent 60%);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .newsletter h2 {
+      font-size: clamp(1.8rem, 4vw, 2.9rem);
+      max-width: 12ch;
+    }
+
+    .newsletter p {
+      margin-top: 10px;
+      color: var(--muted);
+      max-width: 50ch;
+    }
+
+    .newsletter form {
+      display: grid;
+      gap: 10px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(46,46,46,.16);
+      background: rgba(255,255,255,.94);
+      color: var(--charcoal);
+      font: inherit;
+      transition: border-color .22s var(--ease), box-shadow .22s var(--ease), transform .22s var(--ease);
+    }
+
+    .field:focus {
+      outline: none;
+      border-color: rgba(168, 181, 162, .9);
+      box-shadow: 0 0 0 4px rgba(168, 181, 162, .18);
+    }
+
+    footer {
+      padding: 34px 0 42px;
+    }
+
+    .footer-inner {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: #746f67;
+      font-size: .92rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      color: #746f67;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--charcoal);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .45s ease, transform .45s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: heroIn .8s var(--ease) forwards;
+    }
+
+    .hero-in.d1 { animation-delay: .05s; }
+    .hero-in.d2 { animation-delay: .15s; }
+    .hero-in.d3 { animation-delay: .25s; }
+    .hero-in.d4 { animation-delay: .35s; }
+
+    @keyframes heroIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes heroZoom {
+      from { transform: scale(1.04); }
+      to { transform: scale(1.1); }
+    }
+
+    @media (max-width: 1024px) {
+      .hero,
+      .about,
+      .newsletter {
+        grid-template-columns: 1fr;
+      }
+
+      .product-grid,
+      .testimonials {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .category-grid,
+      .story-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 42px;
+      }
+
+      .hero-media {
+        min-height: 420px;
+      }
+
+      .product-grid,
+      .category-grid,
+      .testimonials,
+      .story-panel,
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions,
+      .hero-trust {
+        width: 100%;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .nav-cta .btn {
+        width: auto;
+      }
+
+      .newsletter {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">Serena Skin</a>
+      <ul class="nav-links" aria-label="Main navigation">
+        <li><a href="#products">Products</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#story">Brand Story</a></li>
+        <li><a href="#reviews">Testimonials</a></li>
+        <li><a href="#journal">Journal</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#products" class="btn btn-secondary">Shop Routine</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section id="home" class="hero">
+      <div>
+        <span class="eyebrow hero-in d1">Clean beauty | Skin-first rituals</span>
+        <h1 class="hero-in d2">Pure Beauty, Naturally You</h1>
+        <p class="hero-in d3">A quiet digital boutique for mindful self-care. Minimal routines, transparent ingredients, and elegant formulas designed to support healthy skin without the noise.</p>
+        <div class="hero-actions hero-in d4">
+          <a href="#products" class="btn btn-primary">Shop Now</a>
+          <a href="#story" class="btn btn-secondary">Explore Philosophy</a>
+        </div>
+        <div class="hero-trust hero-in d4">
+          <div class="trust-item">
+            <strong>Minimal routines</strong>
+            <span>Fewer steps, better consistency.</span>
+          </div>
+          <div class="trust-item">
+            <strong>Transparent care</strong>
+            <span>Clear ingredient stories, no inflated claims.</span>
+          </div>
+          <div class="trust-item">
+            <strong>Calm luxury</strong>
+            <span>Soft visuals, premium details, emotional ease.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-media reveal">
+        <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=1200&q=80" alt="Luxury skincare products arranged in soft natural light" loading="eager" />
+        <div class="floating-card">
+          <small>Brand promise</small>
+          <p>Gentle formulas rooted in purity, balance, and barrier support.</p>
+        </div>
+        <div class="hero-overlay">
+          <strong>Daily ritual, elevated</strong>
+          <span>Cleanser, serum, moisturizer, and SPF in a serene four-step routine.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="reveal">
+      <div class="section-head">
+        <h2>Featured Products</h2>
+        <p>Thoughtfully edited essentials for a complete routine. Each formula is designed to do one thing well, with comfort and trust at the center.</p>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card">
+          <img class="product-img" src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=900&q=80" alt="Gentle cleanser bottle in neutral styling" loading="lazy" />
+          <div class="product-body">
+            <h3>Cloud Cleanse Gel</h3>
+            <p>A non-stripping cleanser with chamomile and oat-derived surfactants for a soft morning reset.</p>
+            <div class="product-meta">
+              <span class="price">$29</span>
+              <button class="mini-btn" data-name="Cloud Cleanse Gel">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <img class="product-img" src="https://images.unsplash.com/photo-1629198729823-6f7f39db5d6a?auto=format&fit=crop&w=900&q=80" alt="Premium serum dropper bottle on soft background" loading="lazy" />
+          <div class="product-body">
+            <h3>Sage Barrier Serum</h3>
+            <p>Niacinamide, green tea, and moisture-supporting actives to calm visible stress and refine texture.</p>
+            <div class="product-meta">
+              <span class="price">$38</span>
+              <button class="mini-btn" data-name="Sage Barrier Serum">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <img class="product-img" src="https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?auto=format&fit=crop&w=900&q=80" alt="Moisturizer jar in warm minimal styling" loading="lazy" />
+          <div class="product-body">
+            <h3>Velvet Moisture Cream</h3>
+            <p>Barrier-supporting hydration with ceramides and squalane for supple, quiet comfort all day.</p>
+            <div class="product-meta">
+              <span class="price">$35</span>
+              <button class="mini-btn" data-name="Velvet Moisture Cream">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <img class="product-img" src="https://images.unsplash.com/photo-1629198688000-71f23e745b6e?auto=format&fit=crop&w=900&q=80" alt="Mineral sunscreen tube on warm beige surface" loading="lazy" />
+          <div class="product-body">
+            <h3>Soft Veil SPF 50</h3>
+            <p>Mineral UV defense with a transparent finish and a feather-light feel that layers cleanly.</p>
+            <div class="product-meta">
+              <span class="price">$33</span>
+              <button class="mini-btn" data-name="Soft Veil SPF 50">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <img class="product-img" src="https://images.unsplash.com/photo-1599305090598-fe179d501227?auto=format&fit=crop&w=900&q=80" alt="Facial oil bottle in botanical setting" loading="lazy" />
+          <div class="product-body">
+            <h3>Night Repair Elixir</h3>
+            <p>Botanical oils and squalane to restore softness and replenish the skin overnight.</p>
+            <div class="product-meta">
+              <span class="price">$41</span>
+              <button class="mini-btn" data-name="Night Repair Elixir">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <img class="product-img" src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=900&q=80" alt="Minimal skincare routine collection on a neutral surface" loading="lazy" />
+          <div class="product-body">
+            <h3>Essential Ritual Set</h3>
+            <p>The full four-step routine for cleansing, treatment, hydration, and daily protection.</p>
+            <div class="product-meta">
+              <span class="price">$92</span>
+              <button class="mini-btn" data-name="Essential Ritual Set">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="categories" class="reveal">
+      <div class="section-head">
+        <h2>Category Focus</h2>
+        <p>A simple structure for a clearer routine. Every category is designed to guide the user without clutter or pressure.</p>
+      </div>
+
+      <div class="category-grid">
+        <article class="category">
+          <div class="category-icon" aria-hidden="true">◌</div>
+          <h3>Cleanser</h3>
+          <p>Refresh without stripping.</p>
+        </article>
+        <article class="category">
+          <div class="category-icon" aria-hidden="true">✦</div>
+          <h3>Serum</h3>
+          <p>Targeted, gentle support.</p>
+        </article>
+        <article class="category">
+          <div class="category-icon" aria-hidden="true">◍</div>
+          <h3>Moisturizer</h3>
+          <p>Hydrate and restore balance.</p>
+        </article>
+        <article class="category">
+          <div class="category-icon" aria-hidden="true">☼</div>
+          <h3>Sunscreen</h3>
+          <p>Everyday protection, softly finished.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="story" class="reveal">
+      <div class="section-head">
+        <h2>Brand Story</h2>
+        <p>Serena Skin is shaped by calmness, ingredient transparency, and a skin-first philosophy that respects the user’s pace and trust.</p>
+      </div>
+
+      <div class="about">
+        <article class="about-copy">
+          <h3>Less, But Meaningful</h3>
+          <p>We believe skincare should feel reassuring, not overwhelming. Each formula is intentionally edited to support the skin barrier, simplify the routine, and create a small daily ritual that feels emotionally grounding.</p>
+          <p>Our language is honest. Our ingredients are clear. Our products are created for people who value softness, consistency, and visible care without excessive claims.</p>
+
+          <div class="points">
+            <div class="point"><span class="dot" aria-hidden="true"></span><p>Skin-first formulas focused on barrier support and comfort.</p></div>
+            <div class="point"><span class="dot" aria-hidden="true"></span><p>Transparent ingredient communication with no unnecessary noise.</p></div>
+            <div class="point"><span class="dot" aria-hidden="true"></span><p>Minimal routines that feel easy to maintain and deeply calming.</p></div>
+          </div>
+
+          <div class="story-panel">
+            <div class="story-stat">
+              <strong>01</strong>
+              <span>Clean, breathable base formulas.</span>
+            </div>
+            <div class="story-stat">
+              <strong>02</strong>
+              <span>Soft textures with elegant finish.</span>
+            </div>
+            <div class="story-stat">
+              <strong>03</strong>
+              <span>Trust built through clarity.</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="about-media">
+          <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=80" alt="Woman applying skincare in soft natural sunlight" loading="lazy" />
+          <div class="about-badge">
+            <small>Ingredient philosophy</small>
+            <p>Minimal, safe, and purposeful formulas designed to feel as honest as they look.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="reviews" class="reveal">
+      <div class="section-head">
+        <h2>Testimonials</h2>
+        <p>Real, human feedback that reflects calm confidence, not aggressive marketing.</p>
+      </div>
+
+      <div class="testimonials">
+        <article class="testimonial-card">
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <p>The experience feels quiet and refined. The formulas are gentle, and my skin looks more balanced without feeling overloaded.</p>
+          <div class="testimonial-meta">Aisha, Mumbai</div>
+        </article>
+        <article class="testimonial-card">
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <p>I finally found a routine that feels simple and effective. It looks premium, works well, and never irritates my skin.</p>
+          <div class="testimonial-meta">Meera, Bangalore</div>
+        </article>
+        <article class="testimonial-card">
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <p>The brand feels trustworthy from the first screen. Beautiful design, honest messaging, and products that feel thoughtfully made.</p>
+          <div class="testimonial-meta">Sana, Delhi</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="journal" class="reveal">
+      <article class="newsletter">
+        <div>
+          <h2>Join our journey to mindful skincare.</h2>
+          <p>Receive calm ritual guides, ingredient insights, and gentle updates designed to support a more intentional skincare routine.</p>
+        </div>
+        <form id="journalForm">
+          <div class="field-row">
+            <label>
+              <span class="skip-link">Name</span>
+              <input id="name" class="field" type="text" placeholder="Your name" required />
+            </label>
+            <label>
+              <span class="skip-link">Email</span>
+              <input id="email" class="field" type="email" placeholder="Your email" required />
+            </label>
+          </div>
+          <button class="btn btn-primary" type="submit">Join the Journal</button>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>2026 Serena Skin. Calm rituals, trusted care.</p>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#products">Shop</a>
+        <a href="#story">About</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#journal">Journal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById("navbar");
+    const revealItems = document.querySelectorAll(".reveal");
+    const cartButtons = document.querySelectorAll(".mini-btn");
+    const journalForm = document.getElementById("journalForm");
+
+    function setNavbarState() {
+      navbar.classList.toggle("scrolled", window.scrollY > 18);
+    }
+
+    function setupReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+
+      revealItems.forEach((item) => observer.observe(item));
+    }
+
+    function setupCart() {
+      cartButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const previousText = button.textContent;
+          button.textContent = "Added";
+
+          setTimeout(() => {
+            button.textContent = previousText;
+          }, 900);
+        });
+      });
+    }
+
+    function setupForm() {
+      journalForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+
+        if (!name || !email) {
+          return;
+        }
+
+        alert(`Thank you, ${name}. Welcome to the Serena Skin Journal.`);
+        journalForm.reset();
+      });
+    }
+
+    window.addEventListener("scroll", setNavbarState, { passive: true });
+
+    setNavbarState();
+    setupReveal();
+    setupCart();
+    setupForm();
+  </script>
+</body>
+</html>
